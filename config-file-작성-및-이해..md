@@ -1,6 +1,8 @@
 # config file 작성 및 이해.
 * 페이지 요약 : 서버 초기 설정을 위한 config file 이해하고  nginx와 webserv의 config파일을 기능을 명세합니다.
+
 [참고사이트 : nginx 정식홈페이지 예제](https://www.nginx.com/resources/wiki/start/topics/examples/full/#nginx-conf)
+
 [참고사이트 : nginx configuration 기초 개념!](https://gonna-be.tistory.com/20)
 
 # Nginx 의 Configuration File 구조 및 Webserv의 구조
