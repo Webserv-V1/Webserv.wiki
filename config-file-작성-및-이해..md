@@ -7,22 +7,37 @@
 * NGINX의 기본 설정 파일 : nginx.conf 이며 다음 /usr/local/nginx/conf, /etc/nginx, or /usr/local/etc/nginx 경로 중 하나에 있습니다.
 * Webserv의 기본 설정 파일 : webserv.conf 이며 argument경로 또는 Webserv(default) 중 하나에 있습니다. 
 
-# nginx 또는 webserv의 Config File 사용법.
-* conf파일은 directives에 의해 제어됩니다.
-* directives는 simple directive, block directive로 두가지로 나뉘어집니다.
-* {}블록안에 들어간 명령들은 directives 입니다.
->webserv의 기능은 nginx의 일부 기능이 구현되었습니다. #web이라고 주석이 된 부분은 webwerv에서도 사용가능합니다.
+# nginx 기능 중 webserv가 사용할 수 있는 기능은 아래와 같습니다. 
+1. 각 서버의 포트나 호스트를 선택.
+2. server_names를 설정하기.
+3. config file에서 첫 번째 서버로 오는 서버가 이 host:port의 디폴트 경로가 될 것입니다. (다른 어떤 서버에 속하지 않을 경우 이 서버가 응답)
+4. 디폴트 에러 페이지를 설정하세요.
+5. 클라이언트의 본문(body) 사이즈를 설정하세요.
+
+
+
+
+
+# nginx의 config file중, webserv에 구현된 config file 기능.
+
+>webserv의 기능은 nginx의 일부 기능이 구현되었습니다. --(취소선을 제외한 기능들이 구현되었습니다.)
 
 ### simple directive 예제
 * webserv에서는 simple diretive를 구현하지 않았습니다.
+* 아래는 nginx에서 만 구현된 기능. 공부할겸 살펴보기. 
+~~
 ```
 user       www www;        ## Default: nobody
 worker_processes  5;       ## Default: 1, 작업자 프로세스가 동시에 사용할 수 있는 파일 수 
 error_log  logs/error.log; ## 로그 설정.
 pid        logs/nginx.pid; ## 로그 설정. NGINX pid가 적혀있는 파일입니다.
 worker_rlimit_nofile 8192; ## 작업자 프로세스가 동시에 사용할 수 있는 파일 수를 정의합니다.
+***
+
 ```
+~~
 ### block directive 예제
+
 ```
 events {
   worker_connections  4096;  ## Default: 1024
@@ -89,6 +104,125 @@ http {
   }
 }
 ```
+
+```
+1. 기본 규격
+
+server {
+
+key values ;
+
+location PATH {
+
+key values ;
+
+}
+
+}
+
+servers {
+host
+port
+server_name
+error_page
+
+
+locations / {
+methods
+root
+auto_index
+index
+cgi_extension
+cgi_path_info
+return
+*upload_enable
+#del#upload_dir
+
+*client_body_size
+}
+}
+
+ 
+
+2. 괄호 쌍이 맞지 않으면 invalid
+-> location의 괄호인 경우는 undefined
+
+ 
+
+3. "server"가 무조건 와야 함
+-> ser@ver{...}, server@{...} 는 모두 invalid
+-> server {...}\n 123 server{...}같은 경우도 invalid
+
+4. "location" 이어야 함
+-> locati@on, location@ 같은 경우 유효하지 않음 -> 정확히는 undefined 임
+
+5. location 이후에 path가 없으면 invalid
+-> 있는데 공백이 포함되면 에러
+
+6. key value; 이어야 함
+-> data; 같은 경우 (띄어쓰기가 없는 경우) 에러임
+-> 세미콜론 없으면 undefined
+
+7. 기본 규격하에 공백은 어디에 넣어도 상관없음
+-> server{key value; location PATH {key value;}} 가능
+-> server { key value ;location PATH { key value; } }
+
+ 
+
+8. 주석(#)뒤 줄은 무조건 무시
+
+
+9. 키가 중복되면 undefined
+
+-> 나중에 작성 된(뒤에 있는) key value가 유효함
+
+ 
+
+10. Location에 유효하지 않은 key가 있는 경우 invalid
+
+ 
+
+11. Server에 유효하지 않은 key가 있는 경우 invalid
+
+ 
+
+12. Server가 없는 경우 (개수 0) invalid
+
+ 
+
+13. Server들의 포트가 중복된 경우 invalid
+
+ 
+
+14. Server들의 호스트가 중복된 경우 invalid
+
+ 
+
+15. Server들의 서버네임이 중복된 경우 invalid
+
+ 
+
+16. 한 서버의 Location의 경로가 중복된 경우 invalid
+
+ 
+
+17. 한 서버의 Location이 없는 경우 (개수 0) invalid
+
+ 
+
+18. 나머지 value가 이상하다면 *undefined*
+
+ 
+
+19. 나머지 value가 이상하다면 *undefined*
+20. 나머지 value가 이상하다면 *undefined*
+```
+
+
+# nginx 또는 webserv의 Config File 사용법.
+* conf파일은 directives에 의해 제어됩니다.
+* directives는 simple directive, block directive로 두가지로 나뉘어집니다.
+* {}블록안에 들어간 명령들은 directives 입니다.
 
 
 
