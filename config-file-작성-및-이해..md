@@ -34,7 +34,6 @@
 
 # webserv에 구현된 config file 기능(example) 🙊
 ```
-1. 테스트 예제
 server
 {
 	server_name default_server
@@ -94,8 +93,9 @@ server
 
 ```
 
-
+### 파싱세부 사항 정리 🐣
 ```
+1. 기본예제
 server {
 
 key values ;
