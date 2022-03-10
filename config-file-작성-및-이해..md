@@ -1,13 +1,15 @@
-# config file 작성 및 이해.
+
 * 페이지 요약 : 서버 초기 설정을 위한 config file 이해하고  nginx와 webserv의 config파일을 기능을 명세합니다.
 * [참고사이트 : nginx 정식홈페이지 예제](https://www.nginx.com/resources/wiki/start/topics/examples/full/#nginx-conf)
 * [참고사이트 : nginx configuration 기초 개념!](https://gonna-be.tistory.com/20)
 
-# Nginx 의 Configuration File 구조 및 Webserv의 구조
+# Nginx 의 Configuration File 구조 및 Webserv의 구조 🚛
 * NGINX의 기본 설정 파일 : nginx.conf 이며 다음 /usr/local/nginx/conf, /etc/nginx, or /usr/local/etc/nginx 경로 중 하나에 있습니다.
 * Webserv의 기본 설정 파일 : webserv.conf 이며 argument경로 또는 Webserv(default) 중 하나에 있습니다. 
 
-# nginx 기능 중 webserv가 사용할 수 있는 기능은 아래와 같습니다. 
+
+
+# nginx 기능 중 webserv가 사용할 수 있는 기능은 아래와 같습니다. 🐹
 1. 각 서버의 포트나 호스트를 선택.
 2. server_names를 설정하기.
 3. config file에서 첫 번째 서버로 오는 서버가 이 host:port의 디폴트 경로가 될 것입니다. (다른 어떤 서버에 속하지 않을 경우 이 서버가 응답)
@@ -30,91 +32,7 @@
 
 
 
-# webserv에 구현된 config file 기능(example)
-
-# nginx 예제
-* 아래 내용은 webserv와 상관없습니다. nginx의 기능을 보기위해 정리해두었습니다.
-* 아래 예제는 nginx 공홈 full example 입니다.
-
-### simple directive 예제
-***
-
-```
-user       www www;        ## Default: nobody
-<u>worker_processes  5;    ## Default: 1, 작업자 프로세스가 동시에 사용할 수 있는 파일 수 
-error_log  logs/error.log; ## 로그 설정.
-pid        logs/nginx.pid; ## 로그 설정. NGINX pid가 적혀있는 파일입니다.
-worker_rlimit_nofile 8192; ## 작업자 프로세스가 동시에 사용할 수 있는 파일 수를 정의합니다.
-```
-### block directive 예제
-***
-```
-events {
-  worker_connections  4096;  ## Default: 1024
-}
-
-http {
-  include    conf/mime.types;
-  include    /etc/nginx/proxy.conf;
-  include    /etc/nginx/fastcgi.conf;
-  index    index.html index.htm index.php;
-
-  default_type application/octet-stream;
-  log_format   main '$remote_addr - $remote_user [$time_local]  $status '
-    '"$request" $body_bytes_sent "$http_referer" '
-    '"$http_user_agent" "$http_x_forwarded_for"';
-  access_log   logs/access.log  main;
-  sendfile     on;
-  tcp_nopush   on;
-  server_names_hash_bucket_size 128; # this seems to be required for some vhosts
-
-    server { # php/fastcgi
-    listen       80;
-    server_name  domain1.com www.domain1.com;
-    access_log   logs/domain1.access.log  main;
-    root         html;
-
-    location ~ \.php$ {
-      fastcgi_pass   127.0.0.1:1025;
-    }
-  }
-
-  server { # simple reverse-proxy
-    listen       80;
-    server_name  domain2.com www.domain2.com;
-    access_log   logs/domain2.access.log  main;
-
-    # serve static files
-    location ~ ^/(images|javascript|js|css|flash|media|static)/  {
-      root    /var/www/virtual/big.server.com/htdocs;
-      expires 30d;
-    }
-
-    # pass requests for dynamic content to rails/turbogears/zope, et al
-    location / {
-      proxy_pass      http://127.0.0.1:8080;
-    }
-  }
-
-  upstream big_server_com {
-    server 127.0.0.3:8000 weight=5;
-    server 127.0.0.3:8001 weight=5;
-    server 192.168.0.1:8000;
-    server 192.168.0.1:8001;
-  }
-
-  server { # simple load balancing
-    listen          80;
-    server_name     big.server.com;
-    access_log      logs/big.server.access.log main;
-
-    location / {
-      proxy_pass      http://big_server_com;
-    }
-  }
-}
-```
-
+# webserv에 구현된 config file 기능(example) 🧏‍♂️
 ```
 1. 기본 규격
 
@@ -227,6 +145,93 @@ return
 19. 나머지 value가 이상하다면 *undefined*
 20. 나머지 value가 이상하다면 *undefined*
 ```
+
+
+
+
+# nginx 예제
+* 아래 내용은 webserv와 상관없습니다. nginx의 기능을 보기위해 정리해두었습니다.
+* 아래 예제는 nginx 공홈 full example 입니다.
+
+### simple directive 예제
+***
+
+```
+user       www www;        ## Default: nobody
+<u>worker_processes  5;    ## Default: 1, 작업자 프로세스가 동시에 사용할 수 있는 파일 수 
+error_log  logs/error.log; ## 로그 설정.
+pid        logs/nginx.pid; ## 로그 설정. NGINX pid가 적혀있는 파일입니다.
+worker_rlimit_nofile 8192; ## 작업자 프로세스가 동시에 사용할 수 있는 파일 수를 정의합니다.
+```
+### block directive 예제
+***
+```
+events {
+  worker_connections  4096;  ## Default: 1024
+}
+
+http {
+  include    conf/mime.types;
+  include    /etc/nginx/proxy.conf;
+  include    /etc/nginx/fastcgi.conf;
+  index    index.html index.htm index.php;
+
+  default_type application/octet-stream;
+  log_format   main '$remote_addr - $remote_user [$time_local]  $status '
+    '"$request" $body_bytes_sent "$http_referer" '
+    '"$http_user_agent" "$http_x_forwarded_for"';
+  access_log   logs/access.log  main;
+  sendfile     on;
+  tcp_nopush   on;
+  server_names_hash_bucket_size 128; # this seems to be required for some vhosts
+
+    server { # php/fastcgi
+    listen       80;
+    server_name  domain1.com www.domain1.com;
+    access_log   logs/domain1.access.log  main;
+    root         html;
+
+    location ~ \.php$ {
+      fastcgi_pass   127.0.0.1:1025;
+    }
+  }
+
+  server { # simple reverse-proxy
+    listen       80;
+    server_name  domain2.com www.domain2.com;
+    access_log   logs/domain2.access.log  main;
+
+    # serve static files
+    location ~ ^/(images|javascript|js|css|flash|media|static)/  {
+      root    /var/www/virtual/big.server.com/htdocs;
+      expires 30d;
+    }
+
+    # pass requests for dynamic content to rails/turbogears/zope, et al
+    location / {
+      proxy_pass      http://127.0.0.1:8080;
+    }
+  }
+
+  upstream big_server_com {
+    server 127.0.0.3:8000 weight=5;
+    server 127.0.0.3:8001 weight=5;
+    server 192.168.0.1:8000;
+    server 192.168.0.1:8001;
+  }
+
+  server { # simple load balancing
+    listen          80;
+    server_name     big.server.com;
+    access_log      logs/big.server.access.log main;
+
+    location / {
+      proxy_pass      http://big_server_com;
+    }
+  }
+}
+```
+
 
 
 # nginx 또는 webserv의 Config File 사용법.
