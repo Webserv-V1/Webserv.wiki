@@ -25,15 +25,14 @@
 ### simple directive 예제
 * webserv에서는 simple diretive를 구현하지 않았습니다.
 * 아래는 nginx에서 만 구현된 기능. 공부할겸 살펴보기. 
-~~
+<u>밑줄</u>
 ```
-user       www www;        ## Default: nobody
-worker_processes  5;       ## Default: 1, 작업자 프로세스가 동시에 사용할 수 있는 파일 수 
+<u>user       www www;        ## Default: nobody</u>
+<u>worker_processes  5;       ## Default: 1, 작업자 프로세스가 동시에 사용할 수 있는 파일 수 
 error_log  logs/error.log; ## 로그 설정.
 pid        logs/nginx.pid; ## 로그 설정. NGINX pid가 적혀있는 파일입니다.
 worker_rlimit_nofile 8192; ## 작업자 프로세스가 동시에 사용할 수 있는 파일 수를 정의합니다.
-***
-
+</u>
 ```
 ~~
 ### block directive 예제
