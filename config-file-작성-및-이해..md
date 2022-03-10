@@ -31,14 +31,13 @@
 
 
 # webserv에 구현된 config file 기능(example)
-# nginx의 config file중, webserv에 구현된 config file 기능.
 
->webserv의 기능은 nginx의 일부 기능이 구현되었습니다. 구현된 기능은 굵은 글씨와 함게 마지막에 ##web을 포함합니다. 
+# nginx 예제
+* 아래 내용은 webserv와 상관없습니다. nginx의 기능을 보기위해 정리해두었습니다.
+* 아래 예제는 nginx 공홈 full example 입니다.
 
 ### simple directive 예제
 ***
-* webserv에서는 simple diretive를 구현하지 않았습니다.
-* 아래는 nginx에서 만 구현된 기능. 공부할겸 살펴보기. 
 
 ```
 user       www www;        ## Default: nobody
@@ -49,10 +48,7 @@ worker_rlimit_nofile 8192; ## 작업자 프로세스가 동시에 사용할 수 
 ```
 ### block directive 예제
 ***
-* 아래 내용은 nginx의 예제 입니다.
-* webserv에서는 block diretive가 일부구현되어있습니다.
-* 구현된 기능은 진한 글씨로 표시되며, 마지막에 ##web이라고 주석해놓았습니다.
-```
+
 events {
   worker_connections  4096;  ## Default: 1024
 }
