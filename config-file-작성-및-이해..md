@@ -48,7 +48,7 @@ worker_rlimit_nofile 8192; ## 작업자 프로세스가 동시에 사용할 수 
 ```
 ### block directive 예제
 ***
-
+```
 events {
   worker_connections  4096;  ## Default: 1024
 }
