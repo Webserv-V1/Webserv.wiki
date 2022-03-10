@@ -18,11 +18,11 @@
      * 경로에서 허용되는 HTTP 메소드의 리스트를 정의
      * HTTP redirection을 정의
      * 파일을 찾아야 하는 디렉터리 혹은 파일을 정의
-     >예를 들어, url "/kapouet"가 "/tmp/www"로 root되어 있다면 url "/kapouet/pouic/toto/pouet"는 "/tmp/www/pouic/toto/pouet"을 의미합니다.
+        >예를 들어, url "/kapouet"가 "/tmp/www"로 root되어 있다면 url "/kapouet/pouic/toto/pouet"는 "/tmp/www/pouic/toto/pouet"을 의미합니다.
 
      * 디렉터리 리스팅을 on/off 할 수 있어야 합니다.
      * 요청이 디렉터리일 때 응답해줄 디폴트 파일이 있어야 합니다.
-     **특정 파일 확장자에 대해 CGI를 실행 (ex - .php)**
+     * **특정 파일 확장자에 대해 CGI를 실행 (ex - .php)**
      ** CGI 는 아직 안봄. **
      * 경로(route)있는 파일이라면, 업로드된 파일을 수락할 수 있어야 하고. 해당 파일이 어디에 저장되야 하는지 구성해야 합니다.
 7. 기본 베이직 파일부터 여러 특징들을 설명하는 여러 개의 configuration file을 함께 제출해서 평가 때 보여줘야 합니다.
