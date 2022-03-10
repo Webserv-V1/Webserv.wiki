@@ -27,8 +27,10 @@
 * 아래는 nginx에서 만 구현된 기능. 공부할겸 살펴보기. 
 <u>밑줄</u>
 ```
-<strike>취소선</strike>
-<del>취소선이 적용</del>
+### ## _`> <strike>취소선</strike>`_
+***
+
+
 <u>user       www www;        ## Default: nobody</u>
 <u>worker_processes  5;       ## Default: 1, 작업자 프로세스가 동시에 사용할 수 있는 파일 수 
 error_log  logs/error.log; ## 로그 설정.
