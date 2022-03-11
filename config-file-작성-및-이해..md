@@ -34,6 +34,46 @@
 
 # webserv에 구현된 config file 기능(example) 🙊
 ```
+  5 server
+  6 {
+  7     server_name default_server
+  8     listen 8180 127.0.0.1           # 7번라인 8번라인 반드시 연달아와야합니다, ip주소 없으면 1.2.3.4가 기본
+  9
+ 10     #error_page 404 errors/404.html;  이것도 가능.
+ 11
+ 12     location /                      # / 로케이션은 반드시 존재해야합니다. (디폴트서버)
+ 13     {
+ 14         error_page 404 ./tests/www/error404.html
+ 15         error_pgee 405 ./tests/www/error405.html #이거 아마 오타인듯.
+ 16         allow_methods GET POST
+ 17         request_max_body_size   2048
+ 18         root ./tests/www/
+ 19         index index.html index2.html
+ 20         auto_index on
+ 21         cgi_extension .bla
+ 22         auth_key hyeonskizzangzzangman:1234
+ 23         #client_body_buffer_size 1000이렇게 올수도 있음.
+ 24         #upload_path /tmp/
+ 25         #return 301 https://www.naver.com 이건 리다이렉션할떄 올수 있음.
+ 26
+ 27
+ 28
+ 29         #cgi_path_info : 구현안됨. 말봉님 코드에는 있는데, nginx 공홈에는 없음.
+ 30     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 server
 {
 	server_name default_server
