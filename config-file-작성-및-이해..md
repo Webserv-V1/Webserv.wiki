@@ -4,9 +4,10 @@
 * [참고사이트 : nginx configuration 기초 개념!](https://gonna-be.tistory.com/20)
 
 # Nginx 의 Configuration File 구조 및 Webserv의 구조 🚛
-* NGINX의 기본 설정 파일 : nginx.conf 이며 다음 /usr/local/nginx/conf, /etc/nginx, or /usr/local/etc/nginx 경로 중 하나에 있습니다.
-* Webserv의 기본 설정 파일 : webserv.conf 이며 argument경로 또는 Webserv(default) 중 하나에 있습니다. 
-
+* 실제 nginx 의 모든 기능을 구현하는건 매우 많은 일을 요구합니다. 
+* 저희는 명세서 중 필요한 기능을 구현하기위해, nginx.conf의 event와 http 블록 또는 worker_connections, include 기능 중 include와 http의 server에 대해 파싱과, 기능을 제공합니다. 
+* NGINX의 config 파일은 nginx.conf 파일이며 다음 /opt/homebrew/etc/nginx 또는 /etc/nginx, or /usr/local/etc/nginx 경로 에서 볼 수 있습니다.
+>(os마다 다르기 때문에, 혹시 해당 경로에 없다면 find . -name 'nginx.conf'를 이용해서 찾아보세요!)
 
 
 # nginx 기능 중 webserv가 사용할 수 있는 기능은 아래와 같습니다. 🐹
@@ -27,12 +28,32 @@
      * ** CGI 는 아직 안봄 : 특정 파일 확장자에 대해 CGI를 실행 (ex - .php)**
      * 경로(route)있는 파일이라면, 업로드된 파일을 수락할 수 있어야 하고. 해당 파일이 어디에 저장되야 하는지 구성해야 합니다.
 7. 기본 베이직 파일부터 여러 특징들을 설명하는 여러 개의 configuration file을 함께 제출해서 평가 때 보여줘야 합니다.
+8. Webserv의 기본 설정 파일 : webserv.conf 이며 argument경로 또는 Webserv(default) 중 하나에 있습니다. 
 
 
 
+# webserv에 구현된 기능 세부명세 🙊
+### 전체블록명세
+1. 행 구분
+     * 개행으로 다음행을 구분햇습니다. 
+     * 세미클론은 없습니다.
+
+### server 블록 내부
+1. listen
+     * ip주소 / 콤보포트 가 뒤에올 수 있습니다.
+     * 만약 뒤에 아무 값이 없으면 ip의 기본값은 0.0.0.0입니다. 콤보포트는 80입니다.
+     * 포트는 0 ~ 65535의 값들을 받지만, 
+     * ip는 0 ~ 255 값들을 받을 수 있습니다. 
+     >webserv에서는 포트는 0 ~ 49152 사용을 지향합니다. 49152 ~ 65535번는 실행은 하지만, 해당 포트는 동적 포트로 만약 넣고 사용하게 소켓통신에서 장애가 발생합니다.
+
+     * 잘못 된 값들은 모두 에러를 뱉습니다.
+     * liten , liten 127.0.0.1, liten 80, liten 80 127.0.0.1 4가지 형식으로 올 수 있습니다. 
+     >nginx에서 제공하는 liten 127.0.0.1:80 은 사용할 수 없습니다.
+
+2. 
 
 
-# webserv에 구현된 config file 기능(example) 🙊
+# webserv에 구현된 config file 기능(full example)
 ```
   5 server
   6 {
