@@ -65,7 +65,9 @@
      * error_page는 여러개 설정할 수 있지만, 우선순위는  location 내부가 가장 높고, server블록에서는 위에있는 error_page부터 우선순위를 가집니다.
      
 ### location 블록 내부
- * 아래 기능들을 사용할수 있습니다.
+ * server 블록내에서 location블록을 설정할수 있습니다. 
+ * location 블록에서 설정할 수 있는 기능은 아래와 같습니다.
+
 1. error_page
 2. allow_methods
 3. request_max_body_size
@@ -78,8 +80,6 @@
 10. upload_path
 11. return
 
-
-2. 
 
 
 # webserv에 구현된 config file 기능(full example)
