@@ -12,7 +12,7 @@
 
 # nginx 기능 중 webserv가 사용할 수 있는 기능은 아래와 같습니다. 🐹
 1. 각 서버의 포트나 호스트를 선택.
-2. server_names를 설정하기.
+2. server_names 기능은 구현하지 않았습니다.
 3. config file에서 첫 번째 서버로 오는 서버가 이 host:port의 디폴트 경로가 될 것입니다. (다른 어떤 서버에 속하지 않을 경우 이 서버가 응답)
 4. 디폴트 에러 페이지를 설정하세요.
 5. 클라이언트의 본문(body) 사이즈를 설정하세요.
@@ -39,7 +39,15 @@
      * 세미클론은 없습니다.
 
 ### server 블록 내부
-1. listen
+
+1. location
+     * 경로가 올수 있습니다. 
+     * 해당 경로는 root + 경로 또는 root가 없다면 경로만 사용 됩니다.
+     * 127.0.0.1:8080/경로로 사용됩니다. 
+     * index test.html 을 설정했다면, root/경로/test.html을 불러옵니다. 
+     * location뒤에 인자가 두개이상이거나, 아무것도 없으면 에러가 발생합니다.
+
+2. listen
      * ip주소 / 콤보포트 가 뒤에올 수 있습니다.
      * 만약 뒤에 아무 값이 없으면 ip의 기본값은 0.0.0.0입니다. 콤보포트는 80입니다.
      * 포트는 0 ~ 65535의 값들을 받지만, 
@@ -47,10 +55,29 @@
      * liten , liten 127.0.0.1, liten 80, liten 80 127.0.0.1 4가지 형식으로 올 수 있습니다.
      * 잘못 된 값들은 모두 에러를 뱉습니다. 
 
-
      >webserv에서는 포트는 0 ~ 49152 사용을 지향합니다. 49152 ~ 65535번는 실행은 하지만, 해당 포트는 동적 포트로 만약 넣고 사용하게 소켓통신에서 장애가 발생합니다.
 
      >nginx에서 제공하는 liten 127.0.0.1:80 은 사용할 수 없습니다.
+
+3. error_page
+     * 에러코드와 에러시 반환할 html이 올수 있습니다. 
+     * root/경로/error_page_html 이 반환됩니다.
+     * error_page는 여러개 설정할 수 있지만, 우선순위는  location 내부가 가장 높고, server블록에서는 위에있는 error_page부터 우선순위를 가집니다.
+     
+### location 블록 내부
+ * 아래 기능들을 사용할수 있습니다.
+1. error_page
+2. allow_methods
+3. request_max_body_size
+4. root
+5. index
+6. auto_index
+7. cgi_extension
+8. auth_key
+9. client_body_buffer_size
+10. upload_path
+11. return
+
 
 2. 
 
