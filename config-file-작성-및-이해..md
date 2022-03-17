@@ -67,6 +67,7 @@
 ### location 블록 내부
  * server 블록내에서 location블록을 설정할수 있습니다. 
  * location 블록에서 설정할 수 있는 기능은 아래와 같습니다.
+ * 만약 똑같은 설정이 두번 온다면, 마지막 설정을 적용합니다. (ex : error_page 404 /test.html 이 온뒤 같은 location블록에서 error_page 404 /test2.html이 온다면 test2.html 이 호출됩니다.
 
 1. error_page
 2. allow_methods
