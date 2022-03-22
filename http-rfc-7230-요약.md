@@ -59,12 +59,12 @@ RFC 7540 : HTTP/2 (2015)
     * HTTP의 메세지 형식에 대해 설명한다. 
     * HTTP는 크게 start-line, header, body 3가지로 구성되어있고 각가의 구성마다 어떤식으로 동작하는지 기술한다. 
 
-    ```
-HTTP-message = start-line
+```
+    HTTP-message = start-line
         *( header-field CRLF )
         CRLF
         [ message-body ]
-    ```
+```
 
 
 4. Transfer Coding
