@@ -37,29 +37,6 @@
 * 사용자 에이전트 정책에 의해 명시적으로 차단되지 않는 한 모든 요청에서 전송됩니다.
 * 사용자 에이전트가 실행 중인 플랫폼 또는 운영 체제를 제공합니다. 
 
-### 7. Upgrade-Insecure-Requests
-* Upgrade-Insecure-Requests 는 사용자 에이전트에 URL 구성표를 다시 작성하여 HTTP를 HTTPS로 변경하도록 지시합니다. 이 지시문은 다시 작성해야 할 이전 URL이 많은 웹사이트를 위한 것입니다.
-* 클라이언트가 서버에게 Secure 버전을 지원해달라고 요청
-* 서버는 안전한 버전으로 redirect할수 있음
-
-
-
-### 8. Accept
-* 클라이언트에서 처리할 수 있는 자료형을 알려줍니다. 
-* 클라이언트로 보낼수 있는 파일 보내줌.. 보낼려는 파일이 아래 파일 자료형에 들어가면 보내면 될듯!
-text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,im    age/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9
-text/html <-- html, htm
-application/xhtml+xml <-- XHTML
-
-### 9. Accept-Encoding
-* HTTP 헤더는, 보통 압축 알고리즘인, 클라이언트가 이해 가능한 컨텐츠 인코딩이 무엇인지를 알려줍니다.
-* 컨텐츠 협상을 사용하여, 서버는 제안된 내용 중 하나를 선택하고 사용하며 Content-Encoding 응답 헤더를 이용해 선택된 것을 클라이언트에게  알려줍니다.
-
-### 10 .Accept-Language
-
-* 국가별로 다른 페이지를 보여주려고 한다.
-* https://ohgyun.com/69
-
 ```
 // 예제, 클라이언트가 서버로 아래와 같이 요청
 GET /downloads HTTP/1.1
@@ -85,6 +62,31 @@ Sec-CH-UA-Mobile: ?0
 Sec-CH-UA-Full-Version: "84.0.4143.2"
 Sec-CH-UA-Platform: "Android"
 ```
+
+### 7. Upgrade-Insecure-Requests
+* Upgrade-Insecure-Requests 는 사용자 에이전트에 URL 구성표를 다시 작성하여 HTTP를 HTTPS로 변경하도록 지시합니다. 이 지시문은 다시 작성해야 할 이전 URL이 많은 웹사이트를 위한 것입니다.
+* 클라이언트가 서버에게 Secure 버전을 지원해달라고 요청
+* 서버는 안전한 버전으로 redirect할수 있음
+
+
+
+### 8. Accept
+* 클라이언트에서 처리할 수 있는 자료형을 알려줍니다. 
+* 클라이언트로 보낼수 있는 파일 보내줌.. 보낼려는 파일이 아래 파일 자료형에 들어가면 보내면 될듯!
+text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,im    age/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9
+text/html <-- html, htm
+application/xhtml+xml <-- XHTML
+
+### 9. Accept-Encoding
+* HTTP 헤더는, 보통 압축 알고리즘인, 클라이언트가 이해 가능한 컨텐츠 인코딩이 무엇인지를 알려줍니다.
+* 컨텐츠 협상을 사용하여, 서버는 제안된 내용 중 하나를 선택하고 사용하며 Content-Encoding 응답 헤더를 이용해 선택된 것을 클라이언트에게  알려줍니다.
+
+### 10 .Accept-Language
+
+* 국가별로 다른 페이지를 보여주려고 한다.
+* https://ohgyun.com/69
+
+
 
 * Chrome 82, 83 (2020.05) - User-Agent Client Hints 부터 생겨났다.
 * 크롬에만 있는 헤더이며, User-agent 의 일부이다. 
