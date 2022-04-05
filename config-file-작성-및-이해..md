@@ -63,17 +63,34 @@
      * 에러코드와 에러시 반환할 html이 올수 있습니다. 
      * root/경로/error_page_html 이 반환됩니다.
      * error_page는 여러개 설정할 수 있지만, 우선순위는  location 내부가 가장 높고, server블록에서는 위에있는 error_page부터 우선순위를 가집니다.
-     
-### location 블록 내부
- * server 블록내에서 location블록을 설정할수 있습니다. 
- * location 블록에서 설정할 수 있는 기능은 아래와 같습니다.
- * 만약 똑같은 설정이 두번 온다면, 마지막 설정을 적용합니다. (ex : error_page 404 /test.html 이 온뒤 같은 location블록에서 error_page 404 /test2.html이 온다면 test2.html 이 호출됩니다.
+     * error_page 에는 숫자 300~599만 올수 있습니다.
+ 
+4. location 블록 내부
+     * server 블록내에서 location블록을 설정할수 있습니다. 
+     * location 블록에서 설정할 수 있는 기능은 아래와 같습니다.
+     * 만약 똑같은 설정이 두번 온다면, 마지막 설정을 적용합니다. (ex : error_page 404 /test.html 이 온뒤 같은 location블록에서 error_page 404 /test2.html이 온다면 test2.html 이 호출됩니다.
 
-1. error_page
-2. allow_methods
-3. request_max_body_size
-4. root
-5. index
+4-1. error_page
+     * server 의 error_page보다 우선순위를 가집니다. 
+     * location의 error_page가 실행되면 server의 에러 페이지는 실행되지 않습니다. 
+
+4-2. allow_methods
+     * 허용가능한 methods를 정합니다. 
+     * 허용된 메소드가 아니면 403을 띄웁니다. 
+     * GET,POST,DELETE 만 사용가능합니다. 
+4-3. client_max_body_size
+     * 클라이언트로 보낼 body사이즈를 정할수 있습니다. 
+     * 최소 1Mbyte 부터입니다. 정수를 입력하면  Mbyte단위입니다. 
+     * client_max_body_size 1M로 사용할수 잇고, client_max_body_size 1로도 사용가능합니다. 
+
+4-4. root
+     * root가 없으면 ./html_file으로 지정됩니다. 
+     * server블록에서는 root를 지정할수 없고 location블록에서 사용가능합니다. 
+
+4-5. index
+     * location url에서 열고자하는 파일의 이름입니다. 
+     * 여러개 올수 있습니다. 
+
 6. auto_index
 7. cgi_extension
 8. auth_key
