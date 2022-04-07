@@ -12,6 +12,8 @@
 
 # nginx 기능 중 webserv가 사용할 수 있는 기능은 아래와 같습니다. 🐹
 1. 각 서버의 포트나 호스트를 선택.
+***
+
 2. server_names 기능은 구현하지 않았습니다.
 3. config file에서 첫 번째 서버로 오는 서버가 이 host:port의 디폴트 경로가 될 것입니다. (다른 어떤 서버에 속하지 않을 경우 이 서버가 응답)
 4. 디폴트 에러 페이지를 설정하세요.
@@ -92,6 +94,7 @@
           * 여러개 올수 있습니다. 
 
      4-6. auto_index
+          * auto_index on 또는 auto_index off 를 사용할수 있으며, 요청한 index파일이 없으면 해당 폴더 리스트를 띄운다. 
 
 7. cgi_extension
 8. auth_key
