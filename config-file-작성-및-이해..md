@@ -19,8 +19,8 @@
 6. 다음과 같은 규칙을 따라 하나 혹은 여러 개의 경로(route)를 설정하세요. (경로는 regexp를 사용하지 않음) ✅
      * hoylee 추가 설명 : route는 location /example 할 경우 http::127.0.0.1::80/example URL에 형식을 정의해둔 location이다. ✅
      * 경로에서 허용되는 HTTP 메소드의 리스트를 정의 ✅
-     * HTTP redirection을 정의 ✍️
-     * 파일을 찾아야 하는 디렉터리 혹은 파일을 정의 👹
+     * HTTP redirection을 정의 ✅
+     * 파일을 찾아야 하는 디렉터리 혹은 파일을 정의 ✅
         >예를 들어, url "/kapouet"가 "/tmp/www"로 root되어 있다면 url "/kapouet/pouic/toto/pouet"는 "/tmp/www/pouic/toto/pouet"을 의미합니다.
 
      * 디렉터리 리스팅을 on/off 할 수 있어야 합니다.✅
