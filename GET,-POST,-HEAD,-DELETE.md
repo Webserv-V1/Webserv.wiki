@@ -23,20 +23,20 @@ www.example.com/show?name1=value1&name2=value2
 > 🤨 : Get을 쓸 때는 언제고, Post는 또 언제 쓸까?
 
 
-
-
-PUT
+### 4. PUT
 PUT 메서드는 목적 리소스 모든 현재 표시를 요청 payload로 바꿉니다.
 
-DELETE
+### 5. DELETE
 DELETE 메서드는 특정 리소스를 삭제합니다.
-CONNECT
+
+### 6. CONNECT
 CONNECT 메서드는 목적 리소스로 식별되는 서버로의 터널을 맺습니다.
 
-OPTIONS
+### 7. OPTIONS
 OPTIONS 메서드는 목적 리소스의 통신을 설정하는 데 쓰입니다.
-TRACE (en-US)
+
+### 8. TRACE (en-US)
 TRACE 메서드는 목적 리소스의 경로를 따라 메시지 loop-back 테스트를 합니다.
 
-PATCH
+### 9. PATCH
 PATCH 메서드는 리소스의 부분만을 수정하는 데 쓰입니다.
