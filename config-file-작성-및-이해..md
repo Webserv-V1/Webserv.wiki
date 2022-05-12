@@ -1,3 +1,14 @@
+이제 HTTP도 이해했고, 클라이언트와 서버간 통신도 연결해주었다. 이제 서버가 HTTP요청을 파싱하고 응답해주면 된다. 
+
+하지만! 생각해보라! 서버가 몇번 포트로 클라이언트의 응답을 받을것이며, URL로 폴더 경로가 들어왔을때, 응답해줄 페이지가 없을때 대신응답할 에러페이지나, autoindex 같은 URL 경로별 설정을 해줄수 있어야 실용적인 서버라 할수있다. 
+
+필자는 nginx를 이해하고 해당 프로젝트에 맞게 conf 파일을 설정할 수 있도록 개발하였다. 
+
+**이 글은 웹서브 개발시 어떤식을 파싱하고 설정하도록 구현하면 되는지 궁금한 사람들이 보길 바란다.**
+**nginx 서버 설정법이 궁금하다면 http://nginx.org/en/docs/beginners_guide.html 여기서 찾아보자!**
+
+
+ 웹서버와 HTTP를 이해하고 싶은 사람이라면 안봐도 된다. 
 
 * 페이지 요약 : 서버 초기 설정을 위한 config file 이해하고  nginx와 webserv의 config파일을 기능을 명세합니다.
 * [참고사이트 : nginx 정식홈페이지 예제](https://www.nginx.com/resources/wiki/start/topics/examples/full/#nginx-conf)
